@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bizim Hikayemiz ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#000000,#1a0000);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+padding:60px 20px;
+}
+
+h1{
+font-size:55px;
+color:#ff1a1a;
+text-shadow:0 0 20px red;
+}
+
+p{
+font-size:22px;
+max-width:700px;
+margin:auto;
+line-height:1.6;
+}
+
+button{
+margin-top:40px;
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff0000;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#cc0000;
+transform:scale(1.1);
+}
+
+#letter{
+display:none;
+margin-top:40px;
+background:rgba(0,0,0,0.6);
+padding:30px;
+border-radius:20px;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+font-size:20px;
+color:#ff4d4d;
+}
+
+#timer{
+margin-top:25px;
+font-size:24px;
+color:#ff6666;
+}
+
+/* kalp animasyonu */
+
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+img{
+width:250px;
+height:250px;
+border-radius:50%;
+border:5px solid #ff1a1a;
+margin-top:30px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>💕 Bizim Hikayemiz 💕</h1>
+<p>Seni seviyorum... Her gün seni düşünüyorum. Seninle geçen her an benim için çok kıymetli.</p>
+
+<button onclick="showLetter()">Mektubumu Oku ❤️</button>
+
+<div id="letter">
+<p>En tatlı aşkım,</p>
+<p>Seni bu kadar çok sevdiğim için harika hissediyorum. Senin gülüşün benim günümü aydınlatıyor. Seninle olmak istiyorum, her zaman...</p>
+<p>Seninle sonsuza dek... 💕</p>
+<div id="timer"></div>
+</div>
+
+<img src="https://via.placeholder.com/250" alt="Bizim Foto">
+
+</div>
+
+<script>
+function showLetter(){
+var letter = document.getElementById('letter');
+if(letter.style.display === 'none'){
+letter.style.display = 'block';
+startTimer();
+} else {
+letter.style.display = 'none';
+}
+}
+
+function startTimer(){
+var startDate = new Date('2024-01-01').getTime();
+setInterval(function(){
+var now = new Date().getTime();
+var distance = now - startDate;
+var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+document.getElementById('timer').innerHTML = days + ' gün ' + hours + ' saat ' + minutes + ' dakika ' + seconds + ' saniye';
+}, 1000);
+}
+
+// kalp animasyonu
+setInterval(function(){
+var heart = document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML = '❤️';
+heart.style.left = Math.random() * 100 + '%';
+heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+document.body.appendChild(heart);
+setTimeout(function(){
+heart.remove();
+}, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
